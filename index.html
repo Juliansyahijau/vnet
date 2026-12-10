@@ -321,51 +321,66 @@
     </section>
 
     <!-- Form Pendaftaran -->
-    <section id="daftar" class="container py-5 reveal-section">
-        <div class="row justify-content-center">
-            <div class="col-md-6">
-                <div class="card shadow p-3 p-md-4 rounded-4">
-                    <h3 class="text-center mb-2 fw-bold">Formulir Pendaftaran VNET</h3>
-                    <p class="text-center text-muted small mb-4">Admin WA: 082120271885</p>
+   <section id="daftar" class="container py-5 reveal-section">
+   <div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow p-3 p-md-4 rounded-4">
+            <h3 class="text-center mb-2 fw-bold">Formulir Pendaftaran VNET</h3>
+            <p class="text-center text-muted small mb-4">Admin WA: 0895370719061</p>
 
-                    <!-- Notifikasi Pesan Sukses -->
-                    <div id="alertSuccess" class="alert alert-success d-none align-items-center mb-3 rounded-3 shadow-sm" role="alert">
-                        <span class="me-2 fs-5">✔️</span>
-                        <div class="small fw-semibold">Pesan berhasil dikirim! Tim kami akan menghubungi Anda segera.</div>
-                    </div>
-
-                    <form id="formPendaftaran">
-                        <input type="hidden" name="access_key" value="f4341a4c-f12d-4da5-8cd7-81f42820d6f0">
-                        <input type="hidden" name="subject" value="Pendaftaran Baru VNET">
-                        <input type="hidden" name="from_name" value="Website VNET">
-
-                        <div class="mb-3">
-                            <label class="form-label">Nama Lengkap</label>
-                            <input type="text" name="nama" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Nomor WhatsApp</label>
-                            <input type="text" name="no_hp" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Alamat Lengkap Pemasangan</label>
-                            <textarea name="alamat" class="form-control" rows="3" required></textarea>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Pilih Paket</label>
-                            <select name="paket" class="form-control" required>
-                                <option value="10 Mbps - Rp 125.000">10 Mbps - Rp 125.000 / bln</option>
-                                <option value="20 Mbps - Rp 150.000">20 Mbps - Rp 150.000 / bln</option>
-                                <option value="30 Mbps - Rp 200.000">30 Mbps - Rp 200.000 / bln</option>
-                                <option value="50 Mbps - Rp 250.000">50 Mbps - Rp 250.000 / bln</option>
-                            </select>
-                        </div>
-                        <button type="submit" id="btnKirim" class="btn btn-primary w-100 fw-bold">Kirim Pendaftaran</button>
-                    </form>
-                </div>
+            <!-- Notifikasi Pesan Sukses -->
+            <div id="alertSuccess" class="alert alert-success d-none align-items-center mb-3 rounded-3 shadow-sm" role="alert">
+                <span class="me-2 fs-5">✔️</span>
+                <div class="small fw-semibold">Pesan berhasil dikirim! Tim kami akan menghubungi Anda segera.</div>
             </div>
+
+            <form id="formPendaftaran">
+                <input type="hidden" name="access_key" value="f4341a4c-f12d-4da5-8cd7-81f42820d6f0">
+                <input type="hidden" name="subject" value="Pendaftaran Baru VNET">
+                <input type="hidden" name="from_name" value="Website VNET">
+
+                <div class="mb-3">
+                    <label class="form-label">Nama Lengkap</label>
+                    <input
+                        type="text"
+                        name="nama"
+                        class="form-control"
+                        pattern="[A-Za-z\s]+"
+                        title="Nama hanya boleh berisi huruf dan spasi"
+                        oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')"
+                        required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Nomor WhatsApp</label>
+                    <input
+                        type="tel"
+                        name="no_hp"
+                        class="form-control"
+                        inputmode="numeric"
+                        pattern="[0-9]{10,15}"
+                        maxlength="15"
+                        title="Nomor WhatsApp harus berupa angka (10-15 digit)"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                        required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Alamat Lengkap Pemasangan</label>
+                    <textarea name="alamat" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Pilih Paket</label>
+                    <select name="paket" class="form-control" required>
+                        <option value="10 Mbps - Rp 125.000">10 Mbps - Rp 125.000 / bln</option>
+                        <option value="20 Mbps - Rp 150.000">20 Mbps - Rp 150.000 / bln</option>
+                        <option value="30 Mbps - Rp 200.000">30 Mbps - Rp 200.000 / bln</option>
+                        <option value="50 Mbps - Rp 250.000">50 Mbps - Rp 250.000 / bln</option>
+                    </select>
+                </div>
+                <button type="submit" id="btnKirim" class="btn btn-primary w-100 fw-bold">Kirim Pendaftaran</button>
+            </form>
         </div>
-    </section>
+    </div>
+</div>
 
     <!-- Footer -->
     <footer class="bg-dark text-white text-center py-3">
